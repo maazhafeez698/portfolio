@@ -35,7 +35,7 @@ Most changes are one edit in one file.
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Change name, role, intro, domain, footer, resume, or contact      | `src/content/site.ts`                                                        |
 | Replace the profile photo or header cover                        | `public/images/`, then `site.avatar` or `site.banner` in `src/content/site.ts` |
-| Replace the browser-tab portrait                                 | `src/app/icon.png` (grayscale) and `public/favicon-color.png` (color)        |
+| Replace the browser-tab portrait                                 | `public/favicon-gray.png` (grayscale) and `public/favicon-color.png` (color)  |
 | Replace the resume                                                | `public/resume.pdf`, then update `site.resume` in `src/content/site.ts`      |
 | Hide the resume button                                           | `site.resume = null`                                                         |
 | Add or remove a social link                                      | `src/content/social-links.ts`                                                |
@@ -53,7 +53,7 @@ Most changes are one edit in one file.
 
 **Add a header cover image.** Put an image in `public/images/` and set `banner` in `src/content/site.ts` to its public path (for example, `"/images/cover.webp"`). Set it back to `null` to restore the default gradient and SVG waves.
 
-**Change the profile photo and tab icon.** Put the square portrait in `public/images/` and update `site.avatar` in `src/content/site.ts`. Replace `src/app/icon.png` with its 32×32 grayscale crop and `public/favicon-color.png` with a matching color crop. The tab icon uses the color version while the page is visible and returns to grayscale when the tab is hidden.
+**Change the profile photo and tab icon.** Put the square portrait in `public/images/` and update `site.avatar` in `src/content/site.ts`. Replace `public/favicon-gray.png` with its 32×32 grayscale crop and `public/favicon-color.png` with a matching color crop. The tab icon uses the color version while the page is visible and returns to grayscale when the tab is hidden.
 
 **Change the theme-switch colors.** Edit `--theme-toggle-track` and `--theme-toggle-active` in `src/styles/globals.css`.
 

@@ -3,22 +3,27 @@
 import { useEffect } from "react";
 
 const activeIcon = "/favicon-color.png";
+const inactiveIcon = "/favicon-gray.png";
 
 export function TabIcon() {
   useEffect(() => {
-    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (!icon) return;
+    const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
+    if (!icons.length) return;
 
-    const defaultIcon = icon.href;
     const updateIcon = () => {
-      icon.href = document.visibilityState === "visible" ? activeIcon : defaultIcon;
+      const href = document.visibilityState === "visible" ? activeIcon : inactiveIcon;
+      icons.forEach((icon) => {
+        icon.href = href;
+      });
     };
 
     updateIcon();
     document.addEventListener("visibilitychange", updateIcon);
     return () => {
       document.removeEventListener("visibilitychange", updateIcon);
-      icon.href = defaultIcon;
+      icons.forEach((icon) => {
+        icon.href = inactiveIcon;
+      });
     };
   }, []);
 

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: { default: fullTitle, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
+  icons: { icon: "/favicon-gray.png" },
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: site.url, siteName: site.name, title: fullTitle, description: site.description, locale: site.locale },
   twitter: { card: "summary_large_image", title: fullTitle, description: site.description, ...(twitterHandle && { creator: twitterHandle }) },
