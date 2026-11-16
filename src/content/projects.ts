@@ -12,11 +12,11 @@ export const projects: Project[] = [
     accent: "#ff5722",
     facts: [
       { value: "12", label: "field types" },
-      { value: "9", label: "templates" },
+      { value: "8", label: "ready-to-use templates" },
       { value: "10", label: "typed API domains" },
     ],
     notes: [
-      { label: "Product", text: "12 question types, 9 templates, conditional logic, respondent verification, analytics, and CSV export." },
+      { label: "Product", text: "12 question types, 8 templates, conditional logic, respondent verification, analytics, and CSV export." },
       { label: "Data integrity", text: "Immutable SHA-256 versions; responses validate against the exact published form." },
       { label: "Architecture", text: "TypeScript monorepo: Next.js, Express, tRPC, Zod, Drizzle, PostgreSQL; 10 typed API domains." },
       { label: "Delivery", text: "Gemini form generation; optional Cloudinary/Paddle; Docker deploys to EC2 with health checks and rollback." },

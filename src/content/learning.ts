@@ -18,7 +18,7 @@ export const learning: LearningStep[] = [
     ],
   },
   {
-    date: "January 2026",
+    date: "Sep 2025 – Jan 2026",
     title: "Strengthening web development skills",
     text: [
       "Completed ",
@@ -27,7 +27,7 @@ export const learning: LearningStep[] = [
     ],
   },
   {
-    date: "2026",
+    date: "Jan 2026 – Jul 2026",
     title: "Structured learning",
     text: [
       "Joined ",
