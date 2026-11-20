@@ -38,5 +38,5 @@ export const site = {
     text: "Looking for someone who builds, learns and keeps improving?",
     accent: "Let’s talk.",
   },
-  footerNote: "Open to internships, collaborations, and interesting projects.",
+  footerNote: "Take things personally.",
 };

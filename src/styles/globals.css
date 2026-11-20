@@ -1143,6 +1143,11 @@ main {
   filter: grayscale(1);
   transition: filter 0.5s;
 }
+
+.certificate-emblem {
+  transform: scale(1.28);
+}
+
 .card:is(:hover, .revealed) :is(.numl-emblem, .certificate-emblem),
 .numl-logo-link:focus-visible .numl-emblem {
   filter: none;
@@ -1305,6 +1310,21 @@ main {
   font-size: 14px;
   color: var(--dm);
   border-top: 1px solid var(--ln);
+}
+.footer-quote {
+  margin: 0;
+  text-align: right;
+  font: italic 16px/1.35 var(--serif);
+  color: var(--tx);
+}
+.footer-quote p {
+  margin: 0;
+}
+.footer-quote cite {
+  display: block;
+  margin-top: 4px;
+  font: 12px/1.4 var(--sans);
+  color: var(--dm);
 }
 [data-js] .reveal {
   opacity: 0;

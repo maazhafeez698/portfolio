@@ -24,7 +24,7 @@ export const projects: Project[] = [
     preview: { type: "image", src: "/projects/dockett.webp", alt: "Dockett form-builder dashboard with AI generation, form analytics and templates" },
     links: [
       { label: "Open live app", href: "https://dockett.maazhafeez.com/", primary: true },
-      { label: "Code: not public yet" },
+      { label: "Source code is private" },
     ],
   },
   {
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     preview: { type: "image", src: "/projects/livetrack.webp", alt: "LiveTrack location-sharing sign-in screen" },
     links: [
       { label: "GitHub", href: "https://github.com/maazhafeez698/kafka-live-location-tracker" },
-      { label: "Live demo: N/A" },
+      { label: "No live demo available" },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     preview: { type: "image", src: "/projects/one-million-checkboxes.webp", alt: "One Million Checkboxes shared canvas with live activity and checked-cell counts" },
     links: [
       { label: "GitHub", href: "https://github.com/maazhafeez698/million-checkboxes" },
-      { label: "Live demo: N/A" },
+      { label: "No live demo available" },
     ],
   },
 ];

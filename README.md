@@ -29,6 +29,8 @@ Requires Node.js 20.9 or newer (`.nvmrc` pins 22).
 
 ## Make it yours
 
+Before deploying a copy, replace the current owner's name, biography, contact details, domain, social accounts, resume, project links, certificates, education, and writing with your own. The site uses these values for visible content, metadata, structured data, the sitemap, and contact links. Start with `src/content/site.ts`, then update the other files listed below. Remove any sections or sample entries that do not apply to you.
+
 Most changes are one edit in one file.
 
 | I want to…                                                       | Edit                                                                         |

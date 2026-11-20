@@ -5,7 +5,7 @@ export const certificates: Certificate[] = [
     id: "webdev-cohort-2026",
     title: "WebDev Cohort 2026",
     detail:
-      "Chai aur Code · Instructors: Hitesh Chaudhary, Piyush Garg, Suraj Kumar Jha · Duration: 6 Months",
+      "Chai aur Code · Instructors: Hitesh Chaudhary, Piyush Garg · Duration: 6 Months",
       preview: {
       src: "/credentials/chaicode-webdev-2026.webp",
       alt: "chaicode certificate of completion for The Web Dev Cohort 2026",
@@ -17,10 +17,6 @@ export const certificates: Certificate[] = [
       {
         label: "Verify Credential",
         href: "https://courses.chaicode.com/learn/certificate/13381867-250927",
-      },
-      {
-        label: "Program Website",
-        href: "https://chaicode.com/cohorts/web-dev",
       },
     ],
   },

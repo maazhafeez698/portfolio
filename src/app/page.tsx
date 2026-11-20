@@ -37,7 +37,10 @@ export default function Home() {
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          <span>{site.footerNote}</span>
+          <blockquote className="footer-quote">
+            <p>“{site.footerNote}”</p>
+            <cite>— Michael Jordan</cite>
+          </blockquote>
         </footer>
       </div>
       <SectionNav items={enabledSections.map((s) => ({ id: s.id, label: s.nav }))} />
