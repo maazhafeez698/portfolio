@@ -33,6 +33,7 @@ export const site = {
       ".",
     ] as Rich,
     body: "My interests center on engineering decisions, AI integrations, cloud engineering, and system design. I keep exploring, learning, and applying better engineering practices through hands-on projects.",
+    cta: "Currently exploring AI, web, and system design. Open to internships, freelance projects, and thoughtful collaborations.",
   },
   closing: {
     text: "Looking for someone who builds, learns and keeps improving?",

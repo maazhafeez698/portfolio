@@ -29,7 +29,7 @@ export type Project = {
   links: ProjectLink[];
 };
 
-export type IconName = "github" | "linkedin" | "x" | "hashnode" | "youtube" | "instagram" | "website" | "layers" | "shield" | "lightbulb";
+export type IconName = "github" | "linkedin" | "x" | "hashnode" | "youtube" | "instagram" | "discord" | "medium" | "patreon" | "website" | "layers" | "shield" | "lightbulb";
 
 export type SocialLink = {
   id: string;

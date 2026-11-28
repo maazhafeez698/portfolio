@@ -36,11 +36,12 @@ Most changes are one edit in one file.
 | I want to…                                                       | Edit                                                                         |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Change name, role, intro, domain, footer, resume, or contact      | `src/content/site.ts`                                                        |
+| Change the short CTA below the intro                             | `site.intro.cta` in `src/content/site.ts`                                    |
 | Replace the profile photo or header cover                        | `public/images/`, then `site.avatar` or `site.banner` in `src/content/site.ts` |
 | Replace the browser-tab portrait                                 | `public/favicon-gray.png` (grayscale) and `public/favicon-color.png` (color)  |
 | Replace the resume                                                | `public/resume.pdf`, then update `site.resume` in `src/content/site.ts`      |
 | Hide the resume button                                           | `site.resume = null`                                                         |
-| Add or remove a social link                                      | `src/content/social-links.ts`                                                |
+| Add or remove a social link                                      | `src/content/social-links.ts` (email and resume are added automatically)     |
 | Add, edit or pin a project                                       | `src/content/projects.ts`                                                    |
 | Add a skill                                                      | `src/content/toolbox.ts` and `src/components/sections/tool-logo.tsx`         |
 | Add a certificate                                                | `src/content/certificates.ts`                                                |
@@ -59,7 +60,9 @@ Most changes are one edit in one file.
 
 **Change the theme-switch colors.** Edit `--theme-toggle-track` and `--theme-toggle-active` in `src/styles/globals.css`.
 
-**Add a social link.** Append `{ id: "youtube", label: "YouTube", handle: "@you", href: "https://…", color: "#ff0033" }`. The `id` picks the icon (`github`, `linkedin`, `x`, `hashnode`, `youtube`, `instagram`, `website`); any other id shows a generic globe. Set `icon` explicitly to override.
+**Customize the intro CTA.** Edit `site.intro.cta` in `src/content/site.ts`. Keep it short so it reads as a natural next line after the intro.
+
+**Add a social link.** Append `{ id: "youtube", label: "YouTube", handle: "@you", href: "https://…", color: "#ff0033" }` to `src/content/social-links.ts`. The icon-only row under the intro automatically includes configured social links, then email and (when `site.resume` is set) resume. `label` supplies the hover/focus tooltip, `handle` appears in the accessible name, and `color` is used on hover. Built-in icon ids are `github`, `linkedin`, `x`, `hashnode`, `youtube`, `instagram`, `discord`, `medium`, `patreon`, and `website`; an unknown id uses the generic globe. Set `icon` explicitly to choose a different built-in icon.
 
 **Add a skill.** Add a `t("Rust", "#dea584", d("devicon-rust-plain"))` entry in `toolbox.ts` and include the class in `DeviconClass`. Use `s("slug")` for a Simple Icons brand mark (also add it to `SimpleToolIcon` and `simpleIcons`) or `g("name")` for concepts without a brand logo. Logos are grayscale until hovered.
 

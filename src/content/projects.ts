@@ -24,7 +24,7 @@ export const projects: Project[] = [
     preview: { type: "image", src: "/projects/dockett.webp", alt: "Dockett form-builder dashboard with AI generation, form analytics and templates" },
     links: [
       { label: "Open live app", href: "https://dockett.maazhafeez.com/", primary: true },
-      { label: "Source code is private" },
+      { label: "GitHub", href: "https://github.com/maazhafeez698/dockett" },
     ],
   },
   {

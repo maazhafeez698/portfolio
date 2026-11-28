@@ -10,12 +10,11 @@ export function ResumeDialog() {
 
   return (
     <>
-      <button type="button" className="btn secondary intro-action-button" onClick={modal.open} aria-haspopup="dialog" aria-controls="resume-dialog">
+      <button type="button" className="social-link resume-link" data-tooltip={labels.intro.resume} onClick={modal.open} aria-label={labels.intro.resume} aria-haspopup="dialog" aria-controls="resume-dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z" />
           <path d="M14 4v4h4M9 13h6m-6 3h6" />
         </svg>
-        {labels.intro.resume}
       </button>
       <Modal modal={modal} id="resume-dialog" className="resume-dialog" aria-labelledby="resume-dialog-title">
         <div className="resume-dialog-header">
