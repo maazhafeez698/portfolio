@@ -1,126 +1,129 @@
-# Developer portfolio starter
+# Developer Portfolio Starter
 
-A fast, accessible, open-source portfolio starter built with Next.js. Personal content and feature switches are kept separate from reusable components, so you can make it your own without rewriting the UI.
+A responsive, accessible developer portfolio built with Next.js. Personal content and feature settings live in typed data files, so you can adapt the starter without rewriting its components.
 
-**Highlights:** dark and light themes, responsive section navigation, an interactive 3D certificate tilt viewer, resume preview, project detail dialogs, a scroll-linked learning timeline, profile-photo browser icon, generated social-sharing image, and keyboard-, touch-, and reduced-motion-friendly interactions.
+**Features:** dark and light themes, responsive section navigation, project detail dialogs, resume preview, certificate viewer, learning timeline, profile-photo tab icon, generated social-sharing image, and keyboard, touch, and reduced-motion support.
 
-## Stack
+## Technology
 
-| Area      | Choice                                                                                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework | Next.js (App Router), React, TypeScript (strict)                                                                                                               |
-| Styling   | Tailwind CSS 4 for the reset and tokens, plus a single hand-written stylesheet (`src/styles/globals.css`); the certificate viewer uses a co-located CSS module |
-| Fonts     | `next/font` (Newsreader, Source Sans 3, Geist Mono), configured in `src/lib/fonts.ts`                                                                          |
-| Content   | Typed TypeScript in `src/content/`                                                                                                                             |
-| Hosting   | Vercel                                                                                                                                                         |
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js App Router, React, TypeScript |
+| Styling | Tailwind CSS 4 for reset and tokens, plus `src/styles/globals.css` and a certificate viewer CSS module |
+| Fonts | Newsreader, Source Sans 3, and Geist Mono via `next/font` |
+| Content | Typed TypeScript data in `src/content/` |
+| Icons | Devicon and Simple Icons |
+| Hosting | Vercel (or another platform that supports Next.js) |
 
-No database, authentication, analytics or environment variables are needed.
+No database, authentication service, analytics, or environment variables are required by the starter.
 
-## Quick start
+## Run locally
+
+Requirements: Node.js 20.9 or newer (the included `.nvmrc` pins Node 22) and pnpm.
 
 ```bash
+git clone https://github.com/maazhafeez698/portfolio.git
+cd portfolio
 pnpm install
-pnpm dev        # http://localhost:3000
-pnpm check      # lint + type-check
-pnpm build
+pnpm dev
 ```
 
-Requires Node.js 20.9 or newer (`.nvmrc` pins 22).
+Open [http://localhost:3000](http://localhost:3000). Available project scripts:
+
+```bash
+pnpm lint       # ESLint
+pnpm typecheck  # TypeScript
+pnpm check      # lint and typecheck
+pnpm build      # production build
+pnpm start      # serve the production build
+```
 
 ## Make it yours
 
-Before deploying a copy, replace the current owner's name, biography, contact details, domain, social accounts, resume, project links, certificates, education, and writing with your own. The site uses these values for visible content, metadata, structured data, the sitemap, and contact links. Start with `src/content/site.ts`, then update the other files listed below. Remove any sections or sample entries that do not apply to you.
+Start with `src/content/site.ts` for your name, role, biography, location, timezone, site URL, contact details, resume, avatar, and banner. These values also supply page metadata, structured data, the sitemap, and the generated social-sharing image. Then replace the example projects, social accounts, skills, certificates, education, learning timeline, interests, collaboration notes, and writing with your own. Remove sections or entries that do not apply.
 
-Most changes are one edit in one file.
+| To change | Edit |
+| --- | --- |
+| Name, role, intro, domain, contact, resume, avatar, banner, footer | `src/content/site.ts` |
+| Social links | `src/content/social-links.ts` (email and resume links are added automatically) |
+| Projects and project links | `src/content/projects.ts` |
+| Skills and technologies | `src/content/toolbox.ts`; custom logo rendering is in `src/components/sections/tool-logo.tsx` |
+| Certificates | `src/content/certificates.ts` |
+| Education | `src/content/education.ts` |
+| Learning timeline | `src/content/learning.ts` |
+| Interests | `src/content/interests.ts` |
+| Writing | `src/content/writing.ts` |
+| Collaboration cards | `src/content/collaborate.ts` |
+| Button and accessible text | `src/content/labels.ts` |
+| Feature switches | `src/config/features.ts` |
+| Page sections and navigation order | `src/config/sections.tsx` |
+| Colors and theme switch | CSS variables near the top of `src/styles/globals.css` |
+| Fonts | `src/lib/fonts.ts` |
 
-| I want to…                                                       | Edit                                                                         |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Change name, role, intro, domain, footer, resume, or contact      | `src/content/site.ts`                                                        |
-| Change the short CTA below the intro                             | `site.intro.cta` in `src/content/site.ts`                                    |
-| Replace the profile photo or header cover                        | `public/images/`, then `site.avatar` or `site.banner` in `src/content/site.ts` |
-| Replace the browser-tab portrait                                 | `public/favicon-gray.png` (grayscale) and `public/favicon-color.png` (color)  |
-| Replace the resume                                                | `public/resume.pdf`, then update `site.resume` in `src/content/site.ts`      |
-| Hide the resume button                                           | `site.resume = null`                                                         |
-| Add or remove a social link                                      | `src/content/social-links.ts` (email and resume are added automatically)     |
-| Add, edit or pin a project                                       | `src/content/projects.ts`                                                    |
-| Add a skill                                                      | `src/content/toolbox.ts` and `src/components/sections/tool-logo.tsx`         |
-| Add a certificate                                                | `src/content/certificates.ts`                                                |
-| Change education, timeline, interests, writing                   | `education.ts`, `learning.ts`, `interests.ts`, `writing.ts`                  |
-| Reword any button or label                                       | `src/content/labels.ts`                                                      |
-| Turn a feature on or off                                         | `src/config/features.ts`                                                     |
-| Hide, reorder, rename or add a section                           | `src/config/sections.tsx`                                                    |
-| Change colours, including the theme switch                       | CSS variables at the top of `src/styles/globals.css`                         |
-| Change fonts                                                     | `src/lib/fonts.ts`                                                           |
+### Personal images and documents
 
-### Recipes
+- Replace `public/images/maaz.webp` with your square portrait and update `site.avatar` in `src/content/site.ts` (path, alt text, and dimensions).
+- Replace `public/images/banner.webp` and set `site.banner` to its public path to show a cover. Keep it `null` to use the built-in gradient and waves.
+- Replace `public/favicon-gray.png` and `public/favicon-color.png` with matching 32 × 32 grayscale and color portraits. The tab icon switches to color while the page is visible.
+- Replace `public/resume.pdf` and update `site.resume` in `src/content/site.ts`. Set `site.resume` to `null` to hide the resume control.
+- Replace project screenshots under `public/projects/` and certificate previews/documents under `public/credentials/`; update the matching paths and descriptions in the content files.
 
-**Add a header cover image.** Put an image in `public/images/` and set `banner` in `src/content/site.ts` to its public path (for example, `"/images/cover.webp"`). Set it back to `null` to restore the default gradient and SVG waves.
+Only use photographs, screenshots, certificates, and other materials that you own or are allowed to publish. Remove the existing owner's personal information and files from your copy before deploying it.
 
-**Change the profile photo and tab icon.** Put the square portrait in `public/images/` and update `site.avatar` in `src/content/site.ts`. Replace `public/favicon-gray.png` with its 32×32 grayscale crop and `public/favicon-color.png` with a matching color crop. The tab icon uses the color version while the page is visible and returns to grayscale when the tab is hidden.
+### Add or update content
 
-**Change the theme-switch colors.** Edit `--theme-toggle-track` and `--theme-toggle-active` in `src/styles/globals.css`.
+**Social links.** Add an entry to `src/content/social-links.ts`, for example:
 
-**Customize the intro CTA.** Edit `site.intro.cta` in `src/content/site.ts`. Keep it short so it reads as a natural next line after the intro.
+```ts
+{ id: "youtube", label: "YouTube", handle: "@you", href: "https://youtube.com/@you", color: "#ff0033" }
+```
 
-**Add a social link.** Append `{ id: "youtube", label: "YouTube", handle: "@you", href: "https://…", color: "#ff0033" }` to `src/content/social-links.ts`. The icon-only row under the intro automatically includes configured social links, then email and (when `site.resume` is set) resume. `label` supplies the hover/focus tooltip, `handle` appears in the accessible name, and `color` is used on hover. Built-in icon ids are `github`, `linkedin`, `x`, `hashnode`, `youtube`, `instagram`, `discord`, `medium`, `patreon`, and `website`; an unknown id uses the generic globe. Set `icon` explicitly to choose a different built-in icon.
+Built-in icon ids are `github`, `linkedin`, `x`, `hashnode`, `youtube`, `instagram`, `discord`, `medium`, `patreon`, and `website`. Unknown ids use a globe; set `icon` to choose another built-in icon. The `label` and `handle` also provide accessible names and tooltips.
 
-**Add a skill.** Add a `t("Rust", "#dea584", d("devicon-rust-plain"))` entry in `toolbox.ts` and include the class in `DeviconClass`. Use `s("slug")` for a Simple Icons brand mark (also add it to `SimpleToolIcon` and `simpleIcons`) or `g("name")` for concepts without a brand logo. Logos are grayscale until hovered.
+**Skills.** Add a `t("Rust", "#dea584", d("devicon-rust-plain"))` item in `src/content/toolbox.ts`. The `DeviconClass` union in that file lists supported Devicon classes. For Simple Icons, add the icon to `SimpleToolIcon` and `simpleIcons` in `src/content/toolbox.ts` and `src/components/sections/tool-logo.tsx`; use a generic icon for concepts without a brand mark.
 
-**Add a project.** Put a screenshot in `public/projects/`, then append an object to `projects`. Set `pinned: true` to promote it. Links without an `href` render as a muted "coming soon" pill. To hide the dashed placeholder card, set `upcomingProject = null`.
+**Projects.** Add a screenshot under `public/projects/` and an entry to `src/content/projects.ts`. Set `pinned: true` to feature it. A link without an `href` displays as unavailable. Set `upcomingProject` to `null` to remove the placeholder card.
 
-**Add a certificate.** Drop an image into `public/credentials/` and add an entry:
+**Certificates.** Add a preview image and optional original PDF under `public/credentials/`, then add an entry to `src/content/certificates.ts`:
 
 ```ts
 {
   id: "my-certificate",
   title: "Certificate name",
   detail: "Issuer · Date · Duration",
-  preview: { src: "/credentials/my-certificate.webp", alt: "Describe the certificate", width: 1600, height: 1177 },
-  file: "/credentials/my-certificate.pdf",       // optional original
-  links: [{ label: "Verify Credential", href: "https://…" }],
+  preview: {
+    src: "/credentials/my-certificate.webp",
+    alt: "Describe the certificate",
+    width: 1600,
+    height: 1177,
+  },
+  file: "/credentials/my-certificate.pdf", // optional original
+  links: [{ label: "Verify credential", href: "https://example.com/verify" }],
 }
 ```
 
-With `preview`, "View Certificate" opens the interactive 3D viewer. Without it, the button opens `file`. Landscape images around 1600 px wide work best; convert a PDF with `pdftoppm -r 200 -png file.pdf out`.
+With a `preview`, the button opens the interactive viewer. Without one, it opens `file`. Landscape previews around 1600 px wide work well.
 
-**Add a section.** Create a component (for example `src/components/sections/talks.tsx`), then add one entry to `src/config/sections.tsx`:
+**Sections.** Create a component in `src/components/sections/`, then register it in `src/config/sections.tsx`:
 
 ```tsx
 { id: "talks", nav: "Talks", title: "Talks", subtitle: "Where I've spoken.", enabled: true, component: TalksSection },
 ```
 
-The section appears in the page, the side index, and the mobile dock automatically.
+Registered sections automatically appear in the page navigation.
 
-## Certificate viewer
+## Deploy
 
-`src/components/certificates/` contains a self-contained 3D tilt viewer. The certificate image keeps its original colours; pointer movement and arrow keys tilt it, and touch users can drag it. The animation eases to rest after interaction. When reduced motion is requested, the tilt uses a gentler 8° cap and the pop-up entrance animation is disabled. Tune `MAX_TILT`, `CALM_TILT`, and their easing values in `use-certificate-tilt.ts`; update the pop-up styling in `certificate-viewer.module.css`.
+For Vercel, push the repository to GitHub and import it in Vercel. The project uses the standard Next.js build and requires no environment variables. Add your domain in Vercel, follow its displayed DNS instructions, and set `site.url` in `src/content/site.ts` to the final HTTPS URL. This URL is used for canonical metadata, the sitemap, and structured data.
 
-## Structure
+## Accessibility
 
-```text
-src/
-  app/            layout, page, sitemap, robots, generated social image, 32×32 profile icon
-  components/     layout/ sections/ projects/ certificates/ ui/
-  config/         features.ts, sections.tsx
-  content/        all editable text and data (typed)
-  lib/            contact links, theme, fonts
-  styles/         globals.css (tokens first, responsive overrides last)
-public/           images, project screenshots, credentials, resume
-```
+The interface includes semantic landmarks, one page-level `h1`, a skip link, visible focus styles, native dialog behavior, and `prefers-reduced-motion` support. Check the deployed site with a screen reader and Lighthouse before sharing accessibility claims or scores.
 
-## Deploying to Vercel
+## License and third-party assets
 
-1. Push the repository to GitHub and import it in Vercel. No build settings or environment variables are needed.
-2. Every push to `main` deploys to production, and each pull request gets a preview URL.
-3. In **Settings → Domains**, add your domain. Vercel shows the exact DNS records to create at your registrar (typically an A record for the apex domain and a CNAME for `www`). Use the values it displays.
-4. Set `site.url` in `src/content/site.ts` to your final domain so metadata, the sitemap and structured data match.
+The template code is available under the [MIT License](https://github.com/maazhafeez698/portfolio/LICENSE). You may use, modify, and redistribute it, including commercially, provided you preserve the required copyright and license notice.
 
-Vercel's current guidance: https://vercel.com/docs/domains
+The Devicon and Simple Icons packages keep their own license terms: [Devicon license](https://github.com/devicons/devicon/blob/master/LICENSE) and [Simple Icons license](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). Their icons are included as package dependencies; the packages' license files are available in `node_modules/devicon/LICENSE` and `node_modules/simple-icons/LICENSE.md` after installation.
 
-## Accessibility notes
-
-Semantic landmarks, one `h1`, a skip link, visible focus styles, native `<dialog>` modals (Escape and focus return), and `prefers-reduced-motion` support. Run Lighthouse on your deployment before quoting scores.
-
-## Licence
-
-MIT. See `LICENSE`.
+The MIT license for the template does not grant rights to personal photos, project screenshots, certificates, or third-party logos and other brand assets. Replace the example personal content, and check each asset's permissions and attribution requirements before publishing your portfolio.
